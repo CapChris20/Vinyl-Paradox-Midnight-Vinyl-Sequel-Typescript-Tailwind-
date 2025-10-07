@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Midnight Vinyl</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'orbitron': ['Orbitron', 'sans-serif'],
+            'press-start': ['Press Start 2P', 'monospace'],
+            'righteous': ['Righteous', 'cursive'],
+          },
+          colors: {
+            'synth': {
+              'cyan': '#2DE2E6',
+              'magenta': '#FF6BCF',
+              'purple': '#682da7',
+              'pink': '#f6019d',
+              'neon-pink': '#FF9DEB',
+              'neon-purple': '#b014d9',
+            },
+            'retro': {
+              'blue': '#17bcda',
+              'gold': '#a7842d',
+              'purple': '#eb13ff',
+              'dark-purple': '#a600ff90',
+            }
+          },
+          backgroundImage: {
+            'synth-gradient': 'linear-gradient(-225deg, #17bcda 0%, #682da7 29%, #eb13ff 67%, #a600ff90 100%)',
+            'button-gradient': 'linear-gradient(90deg, #f6019d, #2de2e6, #c71fcd)',
+            'card-gradient': 'linear-gradient(-225deg, #17bcda 0%, #a7842d 29%, #eb13ff 67%, #a600ff90 25%)',
+          },
+          animation: {
+            'shimmer': 'shimmer 10s linear infinite',
+            'textclip': 'textclip 2s linear infinite',
+          },
+          keyframes: {
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '50%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            },
+            textclip: {
+              'to': { backgroundPosition: '200% center' },
+            }
+          },
+          boxShadow: {
+            'synth': '0 0 30px #2DE2E6',
+            'glow': '0 0 12px #F6019D, 0 0 6px #FF3864',
+            'card': '0 8px 32px rgba(246, 1, 157, 0.3), 0 0 20px rgba(45, 226, 230, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .synth-text {
+      background-image: linear-gradient(-225deg, #17bcda 0%, #682da7 29%, #eb13ff 67%, #a600ff90 100%);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textclip 2s linear infinite;
+    }
+    .synth-button {
+      background: linear-gradient(90deg, #f6019d, #2de2e6, #c71fcd);
+      background-size: 400% 400%;
+      animation: shimmer 10s linear infinite;
+    }
+    .synth-button:hover {
+      background: linear-gradient(90deg, #2de2e6, #f6019d, #fff);
+      background-size: 400% 400%;
+    }
+    .card-shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+    .card-shimmer:hover::before {
+      left: 100%;
+    }
+    .text-shadow-retro {
+      text-shadow: 1px 1px rgb(191, 0, 255), 1px 2px rgb(191, 0, 255), 1px 3px rgb(191, 0, 255), 1px 4px rgb(191, 0, 255), 1px 5px rgb(191, 0, 255), 1px 6px rgb(191, 0, 255);
+    }
+    .text-shadow-neon {
+      text-shadow: 1px 1px 2px #d40078, 0 0 12px #b014d9;
+    }
+    .text-shadow-button {
+      text-shadow: 0 0 8px #2de2e6, 0 0 12px #f6019d;
+    }
+    .press-start-font {
+      font-family: 'Press Start 2P', monospace !important;
+    }
+  </style>
+</head>
+<body class="w-full min-h-screen font-orbitron pt-10 flex flex-col items-center">
+
+  <!-- 🎥 Background Video -->
+  <video autoplay muted loop id="bg-video" class="fixed top-0 left-0 w-screen h-screen object-cover -z-10 brightness-110">
+    <source src="80-s-retrowave-background-2025-09-02-06-37-02-utc.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="text-center mb-10">
+    <h1 class="synth-text press-start-font font-press-start font-bold uppercase text-6xl md:text-7xl lg:text-8xl mt-10 mb-2 px-4 transition-transform duration-200 z-10 block w-full text-center hover:scale-105">
+      Vinyl Paradox
+    </h1>
+    <h4 class="press-start-font font-press-start text-lg md:text-xl lg:text-2xl leading-relaxed text-center p-4 md:p-5 mt-2 shadow-lg text-synth-neon-pink text-shadow-retro tracking-wider">
+      Sequel to Midnight Vinyl!
+    </h4>
+    <h5 class="text-lg md:text-xl lg:text-2xl font-medium text-synth-neon-pink tracking-wider text-shadow-neon">
+      Home to Music from Kanye West, Travis Scott, and Tyler the Creator
+    </h5>
+  </div>
+
+  <div class="bg-card-gradient p-6 md:p-8 lg:p-10 rounded-2xl md:rounded-3xl text-center shadow-synth max-w-xs md:max-w-4xl lg:max-w-5xl w-[95%] transition-transform duration-300 hover:scale-105">
+    <div class="flex flex-col md:grid md:grid-cols-2 lg:flex lg:flex-row gap-6 md:gap-8 lg:gap-10 items-center md:items-stretch lg:justify-between">
+      
+      <!-- Kanye Card -->
+      <div class="bg-black/40 backdrop-blur-md rounded-2xl border-2 border-synth-cyan/60 shadow-card flex flex-col items-center justify-between w-full md:w-auto lg:flex-1 max-w-80 lg:max-w-80 min-w-72 h-[500px] md:h-[550px] lg:h-[600px] p-4 md:p-5 box-border transition-all duration-300 relative overflow-hidden card-shimmer group hover:-translate-y-2 hover:scale-105 hover:shadow-[0_15px_40px_rgba(246,1,157,0.5),0_0_30px_rgba(45,226,230,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-synth-pink/80">
+        <img src="kanye.png" alt="Kanye" class="w-full h-64 md:h-80 lg:h-96 object-cover rounded-xl border-2 border-synth-cyan transition-all duration-300 group-hover:border-synth-pink group-hover:shadow-[0_0_20px_rgba(246,1,157,0.6)]" />
+        <a href="ye.html" class="w-full mt-4">
+          <button class="synth-button font-orbitron text-black text-shadow-button font-bold text-base md:text-lg lg:text-lg py-3 md:py-3.5 lg:py-3.5 px-5 md:px-6 lg:px-6 border-none rounded-xl shadow-glow cursor-pointer w-full transition-all duration-300 hover:shadow-[0_0_18px_#2DE2E6,0_0_10px_#f6019d] hover:-translate-y-0.5">
+            Play Kanye
+          </button>
+        </a>
+      </div>
+
+      <!-- Travis Scott Card -->
+      <div class="bg-black/40 backdrop-blur-md rounded-2xl border-2 border-synth-cyan/60 shadow-card flex flex-col items-center justify-between w-full md:w-auto lg:flex-1 max-w-80 lg:max-w-80 min-w-72 h-[500px] md:h-[550px] lg:h-[600px] p-4 md:p-5 box-border transition-all duration-300 relative overflow-hidden card-shimmer group hover:-translate-y-2 hover:scale-105 hover:shadow-[0_15px_40px_rgba(246,1,157,0.5),0_0_30px_rgba(45,226,230,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-synth-pink/80">
+        <img src="travis.png" alt="Travis Scott" class="w-full h-64 md:h-80 lg:h-96 object-cover rounded-xl border-2 border-synth-cyan transition-all duration-300 group-hover:border-synth-pink group-hover:shadow-[0_0_20px_rgba(246,1,157,0.6)]" />
+        <a href="travis.html" class="w-full mt-4">
+          <button class="synth-button font-orbitron text-black text-shadow-button font-bold text-base md:text-lg lg:text-lg py-3 md:py-3.5 lg:py-3.5 px-5 md:px-6 lg:px-6 border-none rounded-xl shadow-glow cursor-pointer w-full transition-all duration-300 hover:shadow-[0_0_18px_#2DE2E6,0_0_10px_#f6019d] hover:-translate-y-0.5">
+            Play Travis Scott
+          </button>
+        </a>
+      </div>
+
+      <!-- Tyler the Creator Card -->
+      <div class="bg-black/40 backdrop-blur-md rounded-2xl border-2 border-synth-cyan/60 shadow-card flex flex-col items-center justify-between w-full md:w-auto lg:flex-1 max-w-80 lg:max-w-80 min-w-72 h-[500px] md:h-[550px] lg:h-[600px] p-4 md:p-5 box-border transition-all duration-300 relative overflow-hidden card-shimmer group hover:-translate-y-2 hover:scale-105 hover:shadow-[0_15px_40px_rgba(246,1,157,0.5),0_0_30px_rgba(45,226,230,0.4),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-synth-pink/80">
+        <img src="tyler.png" alt="Tyler the Creator" class="w-full h-64 md:h-80 lg:h-96 object-cover rounded-xl border-2 border-synth-cyan transition-all duration-300 group-hover:border-synth-pink group-hover:shadow-[0_0_20px_rgba(246,1,157,0.6)]" />
+        <a href="tyler.html" class="w-full mt-4">
+          <button class="synth-button font-orbitron text-black text-shadow-button font-bold text-base md:text-lg lg:text-lg py-3 md:py-3.5 lg:py-3.5 px-5 md:px-6 lg:px-6 border-none rounded-xl shadow-glow cursor-pointer w-full transition-all duration-300 hover:shadow-[0_0_18px_#2DE2E6,0_0_10px_#f6019d] hover:-translate-y-0.5">
+            Play Tyler the Creator
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

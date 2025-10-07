@@ -1,0 +1,31 @@
+# JSON data files (large and not needed in repo)
+*.json
+
+# Node modules
+node_modules/
+
+# TypeScript compiled files
+*.js.map
+dist/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+
+# Build outputs
+build/
+out/

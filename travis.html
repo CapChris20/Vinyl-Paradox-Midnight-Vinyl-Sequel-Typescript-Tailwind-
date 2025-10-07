@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Travis Scott Music Player</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'orbitron': ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            'synth': {
+              'cyan': '#2DE2E6',
+              'magenta': '#FF6BCF',
+              'neon-purple': '#b014d9',
+            }
+          },
+          animation: {
+            'shimmer': 'shimmer 4s linear infinite',
+          },
+          keyframes: {
+            shimmer: {
+              '0%': { backgroundPosition: '-200% center' },
+              '50%': { backgroundPosition: '200% center' },
+              '100%': { backgroundPosition: '-200% center' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .synth-control-btn {
+      background: rgba(0, 0, 0, 0.7);
+      border: 2px solid #ff6bcf;
+      border-radius: 50%;
+      color: #2de2e6;
+      text-shadow: 1px 1px 0px #7c2eaa, 0 0 10px #2de2e6;
+      animation: shimmer 4s linear infinite;
+      backdrop-filter: blur(10px);
+    }
+    .synth-control-btn:hover {
+      background: rgba(255,255,255,0.1);
+      transform: scale(1.05);
+    }
+    .backtohome {
+      background: linear-gradient(180deg, #b014d9 0%, #FF6BCF 50%, #FF6BCF 100%);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 1px 1px 0px #4b0082, 2px 2px 0px #2c003e, 0 0 12px #FF6BCF, 0 0 24px #B014D9;
+      animation: shimmer 4s linear infinite;
+    }
+    .song-name {
+      background: linear-gradient(180deg, #ff85e8 0%, #2de2e6 50%, #ffffff 100%);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 1px 1px 0px #a64ac9, 2px 2px 0px #7c2eaa, 0 0 12px #2de2e6, 0 0 24px #ff85e8;
+      animation: shimmer 4s linear infinite;
+    }
+    .progress-bar-custom {
+      -webkit-appearance: none;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      box-shadow: 0 0 10px #2DE2E6, 0 0 20px #FF6BCF;
+    }
+    .progress-bar-custom::-webkit-slider-runnable-track {
+      height: 10px;
+      background: linear-gradient(90deg, #2DE2E6, #FF6BCF);
+      border-radius: 10px;
+    }
+    .progress-bar-custom::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #FF6BCF;
+      margin-top: -4px;
+      box-shadow: 0 0 10px #FF6BCF;
+    }
+  </style>
+</head>
+<body class="w-full h-screen overflow-hidden font-orbitron bg-transparent text-white">
+
+  <!-- Back Button -->
+  <a href="index.html">
+    <button class="backtohome absolute top-2.5 left-1/2 transform -translate-x-1/2 z-30 text-lg py-2.5 px-5 rounded-full cursor-pointer bg-transparent border-2 border-synth-magenta text-transparent transition-all duration-300 shadow-[0_0_12px_#FF6BCF,0_0_24px_#B014D9]">
+      Back to Home
+    </button>
+  </a>
+
+  <!-- Search Bar -->
+  <div class="absolute top-16 left-1/2 transform -translate-x-1/2 z-30 w-80 max-w-sm">
+    <div class="relative">
+      <input 
+        type="text" 
+        id="search-input"
+        placeholder="Search songs or albums..." 
+        class="w-full px-4 py-3 bg-black/70 border-2 border-synth-cyan rounded-xl text-white placeholder-gray-400 focus:border-synth-magenta focus:outline-none transition-all duration-300 backdrop-filter backdrop-blur-sm text-center"
+      />
+      <div class="absolute right-3 top-1/2 transform -translate-y-1/2">
+        <i class="fas fa-search text-synth-cyan"></i>
+      </div>
+    </div>
+    <!-- Search Results -->
+    <div id="search-results" class="absolute top-full left-0 right-0 mt-2 bg-black/90 backdrop-filter backdrop-blur-sm border border-synth-cyan rounded-xl max-h-60 overflow-y-auto hidden z-40">
+    </div>
+  </div>
+
+  <!-- Background Video -->
+  <video id="bg-video" autoplay muted loop playsinline class="fixed top-0 left-0 w-screen h-screen object-cover -z-20">
+    <source src="Retrowave Landscape 4K.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Main Player Wrapper -->
+  <div class="h-screen w-full flex flex-col items-center justify-center gap-5 relative z-20 text-center">
+    
+    <!-- Canvas -->
+    <canvas 
+      id="song-canvas" 
+      width="400" 
+      height="250"
+      class="w-full md:w-80 lg:w-96 h-48 md:h-52 lg:h-60 border-2 border-cyan shadow-[0_0_20px_magenta] rounded-xl relative z-10 mx-auto my-0"
+    ></canvas>
+
+    <!-- Song Title -->
+    <div class="song-name text-2xl md:text-3xl lg:text-3xl text-center mt-2.5 font-black tracking-wider">
+      <p id="song-title">No song selected</p>
+    </div>
+
+    <!-- Progress Bar Container -->
+    <div class="flex items-center justify-center gap-2.5 font-mono text-shadow-[1px_1px_2px_#000] flex-wrap text-center">
+      <span id="current-time" class="text-base text-cyan">0:00</span>
+      <input 
+        type="range" 
+        id="progress-bar" 
+        value="0" 
+        min="0" 
+        step="1"
+        class="progress-bar-custom w-64 md:w-80 lg:w-72 h-2.5 rounded-xl cursor-pointer border-2 border-magenta"
+      >
+      <span id="duration" class="text-base text-cyan">0:00</span>
+    </div>
+
+    <!-- Player Controls -->
+    <div class="flex flex-col items-center z-20">
+      <!-- Row 1 Controls -->
+      <div class="flex gap-4 my-2.5 flex-wrap justify-center">
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          🌀<i class="fa-solid fa-backward"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          <i class="fa-solid fa-play"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300" style="display: none;">
+          <i class="fa-solid fa-pause"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          ⏭ <i class="fa-solid fa-forward"></i>
+        </button>
+      </div>
+      
+      <!-- Row 2 Controls -->
+      <div class="flex gap-4 my-2.5 flex-wrap justify-center">
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          ♾️<i class="fa-solid fa-repeat"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          <i class="fa-solid fa-volume-low"></i>
+        </button>
+        <button class="synth-control-btn text-base md:text-lg lg:text-lg py-2.5 px-4 rounded-full bg-transparent border-2 border-synth-magenta text-transparent shadow-[0_0_8px_#2de2e6] cursor-pointer transition-all duration-300">
+          Shuffle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="travis.js"></script>
+</body>
+</html>
