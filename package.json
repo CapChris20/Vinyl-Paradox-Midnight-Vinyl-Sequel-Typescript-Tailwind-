@@ -1,0 +1,23 @@
+{
+  "name": "midnight-vinyl-sequel",
+  "version": "1.0.0",
+  "description": "Midnight Vinyl Sequel - fetch iTunes 30-second previews for multiple artists and save as JSON",
+  "main": "songs.js",
+  "type": "module",
+  "scripts": {
+    "start": "node songs.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.4.0"
+  },
+  "keywords": [
+    "music",
+    "itunes",
+    "midnight-vinyl",
+    "fetch",
+    "previews",
+    "json"
+  ],
+  "author": "Christian Shina",
+  "license": "MIT"
+}

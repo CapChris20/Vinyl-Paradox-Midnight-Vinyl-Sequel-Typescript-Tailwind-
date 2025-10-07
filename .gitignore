@@ -1,5 +1,5 @@
-# JSON data files (large and not needed in repo)
-*.json
+# Large media files (but keep JSON files for functionality)
+# *.json
 
 # Node modules
 node_modules/
