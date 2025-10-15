@@ -4,6 +4,9 @@
 # Large video files (keep locally but don't push to GitHub)
 cyberpunk-road-background-2025-08-29-10-06-08-utc.mp4
 synthwave-palms-road-2025-08-29-11-24-02-utc.mp4
+synthwave-palms-road-2025-08-29-11-24-02-utc.mov
+*.mov
+*.mp4
 
 # Static Retronix folder (275 images - too many for GitHub, keep locally)
 Static Retronix/
