@@ -1,6 +1,7 @@
-# 🎵 Midnight Vinyl Sequel
+# 🎵 Vinyl Paradox - Midnight Vinyl Sequel
 
 <div align="center">
+  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript ES6+">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
@@ -50,7 +51,8 @@
 
 | Technology | Purpose | Version |
 |------------|---------|---------|
-| **JavaScript (ES6+)** | Core functionality and music player logic | Latest |
+| **TypeScript** | Type-safe development and interfaces | ES2017 |
+| **JavaScript (ES6+)** | Compiled output and runtime logic | Latest |
 | **HTML5** | Structure and semantic markup | HTML5 |
 | **Tailwind CSS** | Styling and responsive design | CDN |
 | **Canvas API** | Dynamic visualizations and effects | Native |
@@ -95,10 +97,13 @@ midnight-vinyl-sequel/
 │   ├── ye.html                  # Kanye West player
 │   ├── travis.html              # Travis Scott player
 │   └── tyler.html               # Tyler The Creator player
-├── ⚡ JavaScript Logic
-│   ├── ye.js                    # Kanye player functionality
-│   ├── travis.js                # Travis player functionality
-│   ├── tyler.js                 # Tyler player functionality
+├── ⚡ TypeScript Logic
+│   ├── ye.ts                    # Kanye player functionality (TypeScript)
+│   ├── travis.ts                # Travis player functionality (TypeScript)
+│   ├── tyler.ts                 # Tyler player functionality (TypeScript)
+│   ├── ye.js                    # Compiled JavaScript output
+│   ├── travis.js                # Compiled JavaScript output
+│   ├── tyler.js                 # Compiled JavaScript output
 │   └── songs.js                 # iTunes API data fetcher
 ├── 🖼️ Visual Assets
 │   ├── images/                  # 45+ curated synthwave images
@@ -110,6 +115,7 @@ midnight-vinyl-sequel/
 │   └── src/musicPlayerUtils.js  # Utility functions
 └── 📋 Configuration
     ├── package.json             # Dependencies and scripts
+    ├── tsconfig.json            # TypeScript configuration
     ├── netlify.toml             # Deployment configuration
     └── .env.example             # Environment variables template
 ```
@@ -120,6 +126,7 @@ midnight-vinyl-sequel/
 
 ### Prerequisites
 - **Node.js** (v14 or higher)
+- **TypeScript** (for development)
 - **Modern web browser** with ES6+ support
 - **Internet connection** for iTunes API and CDN resources
 
@@ -136,13 +143,18 @@ midnight-vinyl-sequel/
    npm install
    ```
 
-3. **Start the development server**
+3. **Compile TypeScript** (if making changes)
+   ```bash
+   npx tsc
+   ```
+
+4. **Start the development server**
    ```bash
    npm run dev
    ```
    This will start a local server at `http://localhost:8000`
 
-4. **Open in your browser**
+5. **Open in your browser**
    Navigate to `http://localhost:8000` to experience the synthwave vibes!
 
 ### Alternative: Direct File Opening
@@ -233,8 +245,9 @@ Upload all files to any static hosting service (GitHub Pages, Vercel, etc.)
 ### Adding New Artists
 1. Add artist name to the `artists` array in `songs.js`
 2. Create a new HTML page following the existing structure
-3. Add corresponding JavaScript file with artist-specific logic
-4. Update the main navigation
+3. Add corresponding TypeScript file with artist-specific logic and interfaces
+4. Compile TypeScript to JavaScript: `npx tsc`
+5. Update the main navigation
 
 ### Modifying Visual Styles
 - Edit the Tailwind configuration in each HTML file
