@@ -16,6 +16,11 @@
 
 ---
 
+## PREVIEWS
+ <img src="https://cdn.corenexis.com/view/8689666168" alt="Canvas API">
+
+_ _ _ 
+
 ## ✨ Features
 
 ### 🎶 **Multi-Artist Music Player**
